@@ -1,11 +1,11 @@
 ﻿string name = "Ayman Zakaria Saad";
-int basicSalary = 6000;
+int basicSalary = 8000;
 
 int grossSales = 210000;
 int returnedProducts = 6000;
 int monthlySalesTarget = 120000;
 
-bool isValid = true;
+bool isValid = false;
 string errorMessage = "";
 
 
@@ -37,11 +37,16 @@ else if (returnedProducts > grossSales)
     isValid = false;
     errorMessage = "Returned products value cannot exceed gross sales.";
 }
+else if (monthlySalesTarget <= 0)
+{
+    isValid = false;
+    errorMessage = "Monthly target must be greater than zero.";
+}
 else
 {
-    Console.WriteLine($"Error: {errorMessage}");
+    isValid = true;
 }
 
-
+    Console.WriteLine($"Error: {errorMessage}");
 
 
