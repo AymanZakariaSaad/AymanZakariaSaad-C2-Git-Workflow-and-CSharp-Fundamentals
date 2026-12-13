@@ -75,9 +75,6 @@ if (isValid)
     orginalCommission = netSales * commissionRate;
     finalCommission = orginalCommission - (orginalCommission * peenaltyRate);
 
-// 10. Print return rate, commission rate, original commission, deduction and final commission. Commit:
-// Print return rate and commission lines
-// 11. Switch to <assignment-branch>, merge feature/report (fast-forward) and push.
     // ========== REPORT ==================
     Console.WriteLine("========SALES REPORT========");
     Console.WriteLine($"Name: {name}");
