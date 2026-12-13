@@ -1,9 +1,9 @@
 ﻿// ========== EMPLOYEE DATA ==========
 string name = "Mona Adel";
 int basicSalary = 8000;
-int grossSales = 200000;
-int returnedProducts = 30000;
-int monthlySalesTarget = 100000;
+int grossSales = 210000;
+int returnedProducts = 6000;
+int monthlySalesTarget = 120000;
 
 // ========== VALIDATION ==========
 bool isValid = false;
@@ -43,7 +43,7 @@ if (isValid)
     // ========== CALCULATIONS ==========
     int netSales = grossSales - returnedProducts;
     decimal targetAchievement = (netSales / (decimal)monthlySalesTarget) * 100;
-    decimal returnRate = (returnedProducts / (decimal)grossSales) * 100;
+    decimal returnRate = 0;
     decimal commissionRate = 0;
     decimal orginalCommission = 0;
     decimal finalCommission = 0;
