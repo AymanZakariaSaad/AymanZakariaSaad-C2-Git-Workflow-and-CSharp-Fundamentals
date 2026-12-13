@@ -40,26 +40,19 @@ if (isValid)
 
     // ========== CALCULATIONS ==========
     int netSales = grossSales - returnedProducts;
-    int targetAchievement = (netSales / monthlySalesTarget) * 100;
+    decimal targetAchievement = (netSales / (decimal)monthlySalesTarget) * 100;
     int returnRate = (returnedProducts / grossSales) * 100;
     decimal commissionRate = 0;
     decimal orginalCommission = 0;
-    int finalCommission = 0;
-    int peenaltyRate = 0;
+    decimal finalCommission = 0;
+    decimal peenaltyRate = 0;
 
 // ========== PENALTY RATE ==========
     if (returnRate > 10)
     {
-        peenaltyRate = 5;
+        peenaltyRate = 0.5m;
     }
-    else if (returnRate > 5 && returnRate <= 10)
-    {
-        peenaltyRate = 3;
-    }
-    else if (returnRate <= 5)
-    {
-        peenaltyRate = 0;
-    }
+
 
     // ========== COMMISSION RATE ==========
     if (targetAchievement < 50)
@@ -80,7 +73,11 @@ if (isValid)
     }
 
     orginalCommission = netSales * commissionRate;
+    finalCommission = orginalCommission - (orginalCommission * peenaltyRate);
 
+// 10. Print return rate, commission rate, original commission, deduction and final commission. Commit:
+// Print return rate and commission lines
+// 11. Switch to <assignment-branch>, merge feature/report (fast-forward) and push.
     // ========== REPORT ==================
     Console.WriteLine("========SALES REPORT========");
     Console.WriteLine($"Name: {name}");
@@ -89,7 +86,11 @@ if (isValid)
     Console.WriteLine($"Returned Products: {returnedProducts}");
     Console.WriteLine($"Net Sales: {netSales}");
     Console.WriteLine($"Target Achievement: {targetAchievement}%");
-    
+    Console.WriteLine($"Return Rate: {returnRate}%");
+    Console.WriteLine($"Commission Rate: {commissionRate * 100}%");
+    Console.WriteLine($"Original Commission: {orginalCommission}");
+    Console.WriteLine($"Deduction: {peenaltyRate * 100}%");
+    Console.WriteLine($"Final Commission: {finalCommission}");
 }
 else
 {
