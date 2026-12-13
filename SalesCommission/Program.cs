@@ -53,8 +53,8 @@ if (isValid)
     {
         returnRate = (returnedProducts * 100) / grossSales;
     }
-    
-    int performanceBonus = 0; 
+
+    int performanceBonus = 0;
     decimal finalCompensation = 0;
     // ========== PENALTY RATE ==========
     if (returnRate > 10)
@@ -62,7 +62,7 @@ if (isValid)
         peenaltyRate = 0.5m;
     }
 
-// ========== PERFORMANCE BONUS ==========
+    // ========== PERFORMANCE BONUS ==========
     if (targetAchievement >= 150 && returnRate <= 5)
     {
         performanceBonus = 2000;
@@ -92,7 +92,7 @@ if (isValid)
 
 
     // ========== REPORT ==================
-    Console.WriteLine("====MONTHLY COMPENSATION REPORT ==");
+    Console.WriteLine("========== MONTHLY SALES COMPENSATION REPORT ==========");
     Console.WriteLine($"Name: {name}");
     Console.WriteLine($"Basic Salary: {basicSalary}");
     Console.WriteLine($"Gross Sales: {grossSales}");
