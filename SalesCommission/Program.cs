@@ -41,13 +41,18 @@ if (isValid)
     // ========== CALCULATIONS ==========
     int netSales = grossSales - returnedProducts;
     decimal targetAchievement = (netSales / (decimal)monthlySalesTarget) * 100;
-    int returnRate = (returnedProducts / grossSales) * 100;
+    int returnRate = 0;
     decimal commissionRate = 0;
     decimal orginalCommission = 0;
     decimal finalCommission = 0;
     decimal peenaltyRate = 0;
 
-// ========== PENALTY RATE ==========
+    if (grossSales > 0)
+    {
+        returnRate = (returnedProducts * 100) / grossSales;
+    }
+    
+    // ========== PENALTY RATE ==========
     if (returnRate > 10)
     {
         peenaltyRate = 0.5m;
@@ -88,7 +93,7 @@ if (isValid)
     Console.WriteLine($"Original Commission: {orginalCommission}");
     Console.WriteLine($"Deduction: {peenaltyRate * 100}%");
     Console.WriteLine($"Final Commission: {finalCommission}");
-    
+
 }
 else
 {
