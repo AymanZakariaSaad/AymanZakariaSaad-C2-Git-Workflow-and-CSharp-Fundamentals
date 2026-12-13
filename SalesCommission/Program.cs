@@ -88,6 +88,7 @@ if (isValid)
     Console.WriteLine($"Original Commission: {orginalCommission}");
     Console.WriteLine($"Deduction: {peenaltyRate * 100}%");
     Console.WriteLine($"Final Commission: {finalCommission}");
+    
 }
 else
 {
