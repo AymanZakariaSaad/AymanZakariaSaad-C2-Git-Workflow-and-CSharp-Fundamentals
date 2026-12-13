@@ -92,7 +92,7 @@ if (isValid)
 
 
     // ========== REPORT ==================
-    Console.WriteLine("========SALES REPORT========");
+    Console.WriteLine("====MONTHLY COMPENSATION REPORT ==");
     Console.WriteLine($"Name: {name}");
     Console.WriteLine($"Basic Salary: {basicSalary}");
     Console.WriteLine($"Gross Sales: {grossSales}");
