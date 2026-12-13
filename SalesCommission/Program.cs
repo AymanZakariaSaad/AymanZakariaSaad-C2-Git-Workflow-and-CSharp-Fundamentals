@@ -48,7 +48,6 @@ if (isValid)
     decimal orginalCommission = 0;
     decimal finalCommission = 0;
     decimal peenaltyRate = 0;
-    string performanceStatus = "";
 
     if (grossSales > 0)
     {
@@ -87,25 +86,6 @@ if (isValid)
         commissionRate = 0.08m;
     }
 
-    
-    // ========== PERFORMANCE STATUS ==========
-if (targetAchievement >= 150)
-{
-    performanceStatus = "Outstanding";
-}
-else if (targetAchievement >= 100 && targetAchievement < 150)
-{
-    performanceStatus = "Target Achieved";
-}
-else if (targetAchievement >= 50 && targetAchievement < 100)
-{
-    performanceStatus = "Below Target";
-}
-else
-{
-    performanceStatus = "Needs Improvement";
-}
-
     orginalCommission = netSales * commissionRate;
     finalCommission = orginalCommission - (orginalCommission * peenaltyRate);
     finalCompensation = finalCommission + basicSalary + performanceBonus;
@@ -126,7 +106,6 @@ else
     Console.WriteLine($"Final Commission: {finalCommission}");
     Console.WriteLine($"Performance Bonus: {performanceBonus}");
     Console.WriteLine($"Final Compensation = {finalCompensation}");
-    Console.WriteLine($"Performance Status: {performanceStatus}");
 
 }
 else
