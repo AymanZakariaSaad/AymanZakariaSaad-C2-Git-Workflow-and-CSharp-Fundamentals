@@ -38,10 +38,12 @@ else
 if (isValid)
 {
 
+    // Performance bonus2,000 EGP when both: achievement is at least 150% AND
+    // return rate is 5% or less. Otherwise 0.
     // ========== CALCULATIONS ==========
     int netSales = grossSales - returnedProducts;
     decimal targetAchievement = (netSales / (decimal)monthlySalesTarget) * 100;
-    int returnRate = 0;
+    decimal returnRate = (returnedProducts / (decimal)grossSales) * 100;
     decimal commissionRate = 0;
     decimal orginalCommission = 0;
     decimal finalCommission = 0;
@@ -52,12 +54,19 @@ if (isValid)
         returnRate = (returnedProducts * 100) / grossSales;
     }
     
+    int performanceBonus = 0; 
+    decimal finalCompensation = 0;
     // ========== PENALTY RATE ==========
     if (returnRate > 10)
     {
         peenaltyRate = 0.5m;
     }
 
+// ========== PERFORMANCE BONUS ==========
+    if (targetAchievement >= 150 && returnRate <= 5)
+    {
+        performanceBonus = 2000;
+    }
 
     // ========== COMMISSION RATE ==========
     if (targetAchievement < 50)
@@ -79,6 +88,8 @@ if (isValid)
 
     orginalCommission = netSales * commissionRate;
     finalCommission = orginalCommission - (orginalCommission * peenaltyRate);
+    finalCompensation = finalCommission + basicSalary + performanceBonus;
+
 
     // ========== REPORT ==================
     Console.WriteLine("========SALES REPORT========");
@@ -93,6 +104,8 @@ if (isValid)
     Console.WriteLine($"Original Commission: {orginalCommission}");
     Console.WriteLine($"Deduction: {peenaltyRate * 100}%");
     Console.WriteLine($"Final Commission: {finalCommission}");
+    Console.WriteLine($"Performance Bonus: {performanceBonus}");
+    Console.WriteLine($"Final Compensation = {finalCompensation}");
 
 }
 else
