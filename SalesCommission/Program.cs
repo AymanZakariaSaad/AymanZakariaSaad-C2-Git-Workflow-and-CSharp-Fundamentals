@@ -66,7 +66,7 @@ if (isValid)
     // ========== PERFORMANCE BONUS ==========
     if (targetAchievement >= 150 && returnRate <= 5)
     {
-        performanceBonus = 2000;
+        performanceBonus = 3000;
     }
 
     // ========== COMMISSION RATE ==========
