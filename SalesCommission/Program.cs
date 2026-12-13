@@ -1,9 +1,9 @@
 ﻿// ========== EMPLOYEE DATA ==========
 string name = "Mona Adel";
 int basicSalary = 8000;
-int grossSales = 210000;
-int returnedProducts = 6000;
-int monthlySalesTarget = 120000;
+int grossSales = 200000;
+int returnedProducts = 30000;
+int monthlySalesTarget = 100000;
 
 // ========== VALIDATION ==========
 bool isValid = false;
@@ -121,7 +121,6 @@ else
     Console.WriteLine($"Target Achievement: {targetAchievement}%");
     Console.WriteLine($"Return Rate: {returnRate}%");
     Console.WriteLine($"Commission Rate: {commissionRate * 100}%");
-    Console.WriteLine($"Original Commission: {orginalCommission}");
     Console.WriteLine($"Deduction: {peenaltyRate * 100}%");
     Console.WriteLine($"Final Commission: {finalCommission}");
     Console.WriteLine($"Performance Bonus: {performanceBonus}");
